@@ -12,7 +12,7 @@ object MultiWeatherNetwork {
     private val placeService = ServiceCreateor.create<PlaceService>()
     private val weatherService = ServiceCreateor.create<WeatherService>()
     //彩云免费版 QPS = 1，所有请求必须串行且间隔 ≥1 秒，否则返回 429
-    private const val MIN_INTERVAL_MS = 1100L
+    private const val MIN_INTERVAL_MS = 1500L
     private val rateLimitMutex = Mutex()
     private var lastRequestAt = 0L
     suspend fun searchPlaces(query: String) = placeService.searchPlaces(query).await()
@@ -20,7 +20,7 @@ object MultiWeatherNetwork {
     suspend fun getDailyWeather(lng: String, lat: String) = weatherService.getDailyWeather(lng, lat).await()
 
     private suspend fun <T> Call<T>.await(): T = rateLimitMutex.withLock {
-        //拿不到锁就挂起；与上一次请求间隔不足 1.1 秒就补齐差额
+        //拿不到锁就挂起；与上一次请求间隔不足 1.5 秒就补齐差额
         val wait = MIN_INTERVAL_MS - (System.currentTimeMillis() - lastRequestAt)
         if (wait > 0) delay(wait)
         lastRequestAt = System.currentTimeMillis()

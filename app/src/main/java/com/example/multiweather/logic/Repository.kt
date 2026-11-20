@@ -1,7 +1,9 @@
 package com.example.multiweather.logic
 
 import androidx.lifecycle.liveData
+import com.example.multiweather.logic.dao.PlaceDao
 import com.example.multiweather.logic.model.DailyResponse
+import com.example.multiweather.logic.model.Place
 import com.example.multiweather.logic.model.Weather
 import com.example.multiweather.logic.network.MultiWeatherNetwork
 import kotlinx.coroutines.Dispatchers
@@ -56,6 +58,13 @@ object Repository {
         }
         emit(result)
     }
+
+    //从本地直接拿之前存过的place，如果存过就从本地拿，没有就从网络拿
+    //存取超级快，不单开IO线程了
+
+    fun savePlace(place: Place) = PlaceDao.savePlace(place)
+    fun getSavedPlace() = PlaceDao.getSavedPlace()
+    fun isPlaceSaved() = PlaceDao.isPlaceSaved()
 
 
 }

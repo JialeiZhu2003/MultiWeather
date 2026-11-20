@@ -1,15 +1,19 @@
 package com.example.multiweather.ui.weather
 
+import android.content.Context
 import android.os.Bundle
 import android.util.Log
 import android.view.View
+import android.view.inputmethod.InputMethodManager
 import android.widget.ImageView
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.GravityCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.drawerlayout.widget.DrawerLayout
 import androidx.lifecycle.ViewModelProvider
 import com.example.multiweather.R
 import com.example.multiweather.databinding.ActivityWeatherBinding
@@ -45,6 +49,7 @@ class WeatherActivity : AppCompatActivity() {
         if (viewModel.placeName.isEmpty()) {
             viewModel.placeName = intent.getStringExtra("place_name") ?: ""
         }
+
         // 调试日志：确认坐标是否成功从上一个页面传入
         Log.d("WeatherActivity", "lng=${viewModel.locationLng}, lat=${viewModel.locationLat}, name=${viewModel.placeName}")
         // 兜底：没有坐标时不再发请求，直接提示并退出
@@ -53,6 +58,7 @@ class WeatherActivity : AppCompatActivity() {
             finish()
             return
         }
+
         viewModel.weatherLiveData.observe(this) { result ->
             val weather = result.getOrNull()
             if (weather != null) {
@@ -61,9 +67,36 @@ class WeatherActivity : AppCompatActivity() {
                 Toast.makeText(this, "无法获取天气信息", Toast.LENGTH_SHORT).show()
                 result.exceptionOrNull()?.printStackTrace()
             }
+            binding.swipeRefreshLayout.isRefreshing = false
         }
 
+        binding.swipeRefreshLayout.setColorSchemeResources(R.color.colorPrimary)
+        refreshWeather()
+        binding.swipeRefreshLayout.setOnRefreshListener {
+            refreshWeather()
+        }
+        binding.now.navButton.setOnClickListener{
+            binding.drawerLayout.openDrawer(GravityCompat.START)
+        }
+        binding.drawerLayout.addDrawerListener(object : DrawerLayout.DrawerListener{
+            override fun onDrawerSlide(drawerView: View, slideOffset: Float) {
+            }
+            override fun onDrawerOpened(drawerView: View) {
+            }
+            override fun onDrawerStateChanged(newState: Int) {
+            }
+            override fun onDrawerClosed(drawerView: View) {
+                val manager = getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+                manager.hideSoftInputFromWindow(drawerView.windowToken, InputMethodManager.HIDE_NOT_ALWAYS)
+            }
+        })
+
+
+    }
+
+    fun refreshWeather() {
         viewModel.refreshWeather(viewModel.locationLng, viewModel.locationLat)
+        binding.swipeRefreshLayout.isRefreshing = true
     }
 
     private fun showWeatherInfo(weather: Weather) {

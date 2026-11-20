@@ -1,6 +1,7 @@
 package com.example.multiweather.ui.place
 
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.*
 import android.widget.Toast
@@ -10,7 +11,8 @@ import androidx.recyclerview.widget.*
 import com.example.multiweather.R
 import com.example.multiweather.databinding.FragmentPlaceBinding
 import androidx.core.widget.addTextChangedListener
-
+import com.example.multiweather.MainActivity
+import com.example.multiweather.ui.weather.WeatherActivity
 
 
 class PlaceFragment : Fragment() {
@@ -25,6 +27,17 @@ class PlaceFragment : Fragment() {
     }
     override fun onActivityCreated(savedInstanceState: Bundle?) {
         super.onActivityCreated(savedInstanceState)
+        if(viewModel.isPlaceSaved() && activity is MainActivity){
+            val place = viewModel.getSavedPlace()
+            val intent = Intent(activity, WeatherActivity::class.java).apply {
+                putExtra("place_name", place.name)
+                putExtra("location_lat", place.location.lat)
+                putExtra("location_lng", place.location.lng)
+            }
+            startActivity(intent)
+            activity?.finish()
+            return
+        }
 
         binding.placeRecyclerView.layoutManager = LinearLayoutManager(activity)
         adapter = PlaceAdapter(this, viewModel.placeList)
