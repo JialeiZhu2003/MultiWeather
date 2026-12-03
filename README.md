@@ -29,22 +29,16 @@
 | 6 | **现代化构建与适配** | Edge-to-Edge + `WindowInsetsCompat` 处理系统栏 insets；Version Catalog 管理依赖；签名信息从 `local.properties` 注入 | 适配 Android 15+ 强制全面屏；密钥不落仓库 |
 
 ---
-
 ## 界面预览
 
-<!--
-  截图待补充：把图片放到 docs/screenshots/ 目录下，然后取消下面这段注释即可显示。
-  建议 4 张：搜索页、天气实况页、抽屉切换城市、生活指数。
-
 <p align="center">
-  <img src="docs/screenshots/search.png" width="23%" />
-  <img src="docs/screenshots/weather.png" width="23%" />
-  <img src="docs/screenshots/drawer.png" width="23%" />
-  <img src="docs/screenshots/life_index.png" width="23%" />
+  <img src="docs/screenshots/search.png" width="23%" alt="城市搜索" />
+  <img src="docs/screenshots/weather.png" width="23%" alt="实况天气与多日预报" />
+  <img src="docs/screenshots/drawer.png" width="23%" alt="抽屉内切换城市" />
+  <img src="docs/screenshots/refresh.png" width="23%" alt="下拉刷新" />
 </p>
--->
 
-*（截图待补充）*
+<p align="center"><sub>左起：城市搜索 · 实况天气与多日预报 · 抽屉内切换城市 · 下拉刷新</sub></p>
 
 ---
 
