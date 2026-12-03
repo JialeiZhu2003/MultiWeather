@@ -38,7 +38,7 @@
   <img src="docs/screenshots/refresh.png" width="23%" alt="下拉刷新" />
 </p>
 
-<p align="center"><sub>左起：城市搜索 · 实况天气与多日预报 · 抽屉内切换城市 · 下拉刷新</sub></p>
+<p align="center"><sub>左起：城市搜索 ·下拉刷新 · 抽屉内切换城市 ·  实况天气与多日预报</sub></p>
 
 ---
 
