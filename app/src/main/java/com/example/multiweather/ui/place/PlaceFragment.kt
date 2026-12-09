@@ -12,6 +12,9 @@ import com.example.multiweather.R
 import com.example.multiweather.databinding.FragmentPlaceBinding
 import androidx.core.widget.addTextChangedListener
 import com.example.multiweather.MainActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.updatePadding
 import com.example.multiweather.ui.weather.WeatherActivity
 
 
@@ -37,6 +40,13 @@ class PlaceFragment : Fragment() {
             startActivity(intent)
             activity?.finish()
             return
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(binding.actionBarLayout) { v, insets ->
+            val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+            val baseHeight = (60 * resources.displayMetrics.density).toInt()
+            v.layoutParams = v.layoutParams.apply { height = baseHeight + bars.top }
+            v.updatePadding(top = bars.top)
+            insets
         }
 
         binding.placeRecyclerView.layoutManager = LinearLayoutManager(activity)
