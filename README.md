@@ -9,6 +9,9 @@
 ![minSdk](https://img.shields.io/badge/minSdk-29-green)
 ![targetSdk](https://img.shields.io/badge/targetSdk-36-green)
 ![License](https://img.shields.io/badge/License-Apache%202.0-orange)
+![Release](https://img.shields.io/github/v/release/JialeiZhu2003/MultiWeather)
+
+**下载体验**：[v1.0 签名 APK](https://github.com/JialeiZhu2003/MultiWeather/releases/download/v1.0/app-release.apk)（Android 10+，约 12.7 MB）· [Release 说明](https://github.com/JialeiZhu2003/MultiWeather/releases/tag/v1.0)
 
 > **30 秒了解本项目**
 >
@@ -25,7 +28,7 @@
 | 2 | **回调式 API 协程化** | `suspendCoroutine` 把 Retrofit 的 `enqueue` 双回调桥接成挂起函数，失败时携带状态码、URL、服务端错误原文抛出 | 上层用同步写法编排异步请求，异常可被 `try/catch` 统一收敛 |
 | 3 | **响应式数据链** | `MutableLiveData` + `switchMap` + `liveData(Dispatchers.IO)` 构建器，`Result<T>` 封装成功 / 失败 | 输入即查询、切换即刷新；旧查询结果不会覆盖新结果；无需手写线程切换与生命周期解绑 |
 | 4 | **一个 Fragment 两处复用** | `PlaceFragment` 同时作为搜索首页和天气页抽屉面板，靠宿主类型分流交互逻辑 | 少写一套 UI 与状态管理；抽屉内选城即刷新，无需跳转 Activity |
-| 5 | **冷启动直达 + 状态恢复** | `SharedPreferences` + Gson 持久化选中城市；坐标存于 ViewModel | 二次启动跳过搜索页直达天气；旋转屏幕不重复请求、不丢坐标 |
+| 5 | **冷启动直达 + 状态恢复** | `SharedPreferences` + Gson 持久化选中城市；坐标存于 ViewModel | 二次启动跳过搜索页直达天气；旋转屏幕立即恢复上次结果、不丢坐标 |
 | 6 | **现代化构建与适配** | Edge-to-Edge + `WindowInsetsCompat` 处理系统栏 insets；Version Catalog 管理依赖；签名信息从 `local.properties` 注入 | 适配 Android 15+ 强制全面屏；密钥不落仓库 |
 
 ---
@@ -318,7 +321,7 @@ cd MultiWeather
 
 **1）配置 API Token**
 
-仓库内置的是《第一行代码》书中的**公开演示 Token**，全网共用极易触发限流。建议到[彩云天气开放平台](https://platform.caiyunapp.com/)申请自己的免费 Token，替换 `MultiWeatherApplication.kt` 中的 `TOKEN` 常量：
+源码中为开发者自有 Token；克隆后请替换为你自己申请的 Token，否则将消耗作者额度
 
 ```kotlin
 const val TOKEN = "你自己的 Token"
